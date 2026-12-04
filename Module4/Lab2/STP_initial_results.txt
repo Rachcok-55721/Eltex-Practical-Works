@@ -1,0 +1,162 @@
+    Лабораторная работа №2 — STP, VLAN 1
+    Текстовая расшифровка скриншотов после назначения корневого коммутатора, до изменения стоимости RP. Форматирование восстановлено; не оригинальный журнал PuTTY.
+
+    === Layer2Switch-1 ===
+    vIOS-L2-01#show spanning-tree vlan 1
+
+    VLAN0001
+      Spanning tree enabled protocol ieee
+      Root ID    Priority    4097
+                 Address     0c46.8d37.0000
+                 This bridge is the root
+                 Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+      Bridge ID  Priority    4097 (priority 4096 sys-id-ext 1)
+                 Address     0c46.8d37.0000
+                 Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+                 Aging Time  300 sec
+
+    Interface        Role Sts Cost      Prio.Nbr Type
+    ---------------- ---- --- --------- -------- ----
+    Gi0/0            Desg FWD 4         128.1    Shr
+    Gi0/1            Desg FWD 4         128.2    Shr
+    Gi0/2            Desg FWD 4         128.3    Shr
+    Gi0/3            Desg FWD 4         128.4    Shr
+    Gi1/0            Desg FWD 4         128.5    Shr
+    Gi1/1            Desg FWD 4         128.6    Shr
+    Gi1/2            Desg FWD 4         128.7    Shr
+    Gi1/3            Desg FWD 4         128.8    Shr
+    Gi2/0            Desg FWD 4         128.9    Shr
+
+    Root Path Cost: 0 (сводное значение)
+
+    === Layer2Switch-2 ===
+    vIOS-L2-01#show spanning-tree vlan 1
+
+    VLAN0001
+      Spanning tree enabled protocol ieee
+      Root ID    Priority    4097
+                 Address     0c46.8d37.0000
+                 Cost        4
+                 Port        1 (GigabitEthernet0/0)
+                 Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+      Bridge ID  Priority    32769 (priority 32768 sys-id-ext 1)
+                 Address     0c00.fb20.0000
+                 Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+                 Aging Time  300 sec
+
+    Interface        Role Sts Cost      Prio.Nbr Type
+    ---------------- ---- --- --------- -------- ----
+    Gi0/0            Root FWD 4         128.1    Shr
+    Gi0/1            Altn BLK 4         128.2    Shr
+    Gi0/2            Desg FWD 4         128.3    Shr
+    Gi0/3            Desg FWD 4         128.4    Shr
+    Gi1/0            Desg FWD 4         128.5    Shr
+    Gi1/1            Desg FWD 4         128.6    Shr
+    Gi1/2            Desg FWD 4         128.7    Shr
+    Gi1/3            Desg FWD 4         128.8    Shr
+    Gi2/0            Desg FWD 4         128.9    Shr
+
+    Root Path Cost: 4 (сводное значение)
+
+    === Layer2Switch-3 ===
+    vIOS-L2-01#show spanning-tree vlan 1
+
+    VLAN0001
+      Spanning tree enabled protocol ieee
+      Root ID    Priority    4097
+                 Address     0c46.8d37.0000
+                 Cost        4
+                 Port        1 (GigabitEthernet0/0)
+                 Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+      Bridge ID  Priority    32769 (priority 32768 sys-id-ext 1)
+                 Address     0c1b.ffd5.0000
+                 Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+                 Aging Time  300 sec
+
+    Interface        Role Sts Cost      Prio.Nbr Type
+    ---------------- ---- --- --------- -------- ----
+    Gi0/0            Root FWD 4         128.1    Shr
+    Gi0/1            Altn BLK 4         128.2    Shr
+    Gi0/2            Altn BLK 4         128.3    Shr
+    Gi0/3            Altn BLK 4         128.4    Shr
+    Gi1/0            Desg FWD 4         128.5    Shr
+    Gi1/1            Desg FWD 4         128.6    Shr
+
+    Root Path Cost: 4 (сводное значение)
+
+    === Layer2Switch-4 ===
+    vIOS-L2-01#show spanning-tree vlan 1
+
+    VLAN0001
+      Spanning tree enabled protocol ieee
+      Root ID    Priority    4097
+                 Address     0c46.8d37.0000
+                 Cost        4
+                 Port        1 (GigabitEthernet0/0)
+                 Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+      Bridge ID  Priority    32769 (priority 32768 sys-id-ext 1)
+                 Address     0c15.cf6f.0000
+                 Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+                 Aging Time  300 sec
+
+    Interface        Role Sts Cost      Prio.Nbr Type
+    ---------------- ---- --- --------- -------- ----
+    Gi0/0            Root FWD 4         128.1    Shr
+    Gi0/1            Altn BLK 4         128.2    Shr
+    Gi0/2            Altn BLK 4         128.3    Shr
+    Gi0/3            Altn BLK 4         128.4    Shr
+    Gi1/0            Desg FWD 4         128.5    Shr
+    Gi1/1            Desg FWD 4         128.6    Shr
+
+    Root Path Cost: 4 (сводное значение)
+
+    === Layer2Switch-5 ===
+    vIOS-L2-01#show spanning-tree vlan 1
+
+    VLAN0001
+      Spanning tree enabled protocol ieee
+      Root ID    Priority    4097
+                 Address     0c46.8d37.0000
+                 Cost        4
+                 Port        1 (GigabitEthernet0/0)
+                 Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+      Bridge ID  Priority    32769 (priority 32768 sys-id-ext 1)
+                 Address     0c9c.1075.0000
+                 Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+                 Aging Time  300 sec
+
+    Interface        Role Sts Cost      Prio.Nbr Type
+    ---------------- ---- --- --------- -------- ----
+    Gi0/0            Root FWD 4         128.1    Shr
+    Gi0/1            Altn BLK 4         128.2    Shr
+    Gi0/2            Altn BLK 4         128.3    Shr
+    Gi0/3            Altn BLK 4         128.4    Shr
+    Gi1/0            Desg FWD 4         128.5    Shr
+    Gi1/1            Desg FWD 4         128.6    Shr
+
+    Root Path Cost: 4 (сводное значение)
+
+    === Layer2Switch-1: show spanning-tree summary ===
+    Switch is in pvst mode
+    Root bridge for: VLAN0001, VLAN0100, VLAN0200, VLAN0300
+    Extended system ID is enabled
+    Portfast Default is disabled
+    PortFast BPDU Guard Default is disabled
+    Portfast BPDU Filter Default is disabled
+    Loopguard Default is disabled
+    EtherChannel misconfig guard is enabled
+    Configured Pathcost method used is short
+    UplinkFast is disabled
+    BackboneFast is disabled
+
+    Name       Blocking Listening Learning Forwarding STP Active
+    VLAN0001   0        0         0        9          9
+    VLAN0100   0        0         0        8          8
+    VLAN0200   0        0         0        8          8
+    VLAN0300   0        0         0        8          8
+    4 vlans    0        0         0        33         33

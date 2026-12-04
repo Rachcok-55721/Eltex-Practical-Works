@@ -1,0 +1,51 @@
+Лабораторная работа №2 — изменение стоимости порта STP (VLAN 1)
+Расшифровка предоставленных скриншотов, не оригинальный журнал PuTTY.
+
+=== Layer2Switch-3 ===
+vIOS-L2-01>enable
+vIOS-L2-01#configure terminal
+vIOS-L2-01(config)#interface GigabitEthernet0/0
+vIOS-L2-01(config-if)#spanning-tree vlan 1 cost 20
+vIOS-L2-01(config-if)#exit
+vIOS-L2-01(config)#end
+vIOS-L2-01#terminal length 0
+vIOS-L2-01#show spanning-tree vlan 1
+
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    4097
+             Address     0c46.8d37.0000
+             Cost        4
+             Port        2 (GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769 (priority 32768 sys-id-ext 1)
+             Address     0c1b.ffd5.0000
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  300 sec
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- ----
+Gi0/0            Altn BLK 20        128.1    Shr
+Gi0/1            Root FWD 4         128.2    Shr
+Gi0/2            Altn BLK 4         128.3    Shr
+Gi0/3            Altn BLK 4         128.4    Shr
+Gi1/0            Desg FWD 4         128.5    Shr
+Gi1/1            Desg FWD 4         128.6    Shr
+
+=== Проверка доступности после изменения ===
+PC1> ping 192.168.1.3
+84 bytes from 192.168.1.3 icmp_seq=1 ttl=64 time=5.903 ms
+84 bytes from 192.168.1.3 icmp_seq=2 ttl=64 time=17.464 ms
+84 bytes from 192.168.1.3 icmp_seq=3 ttl=64 time=15.088 ms
+84 bytes from 192.168.1.3 icmp_seq=4 ttl=64 time=9.506 ms
+84 bytes from 192.168.1.3 icmp_seq=5 ttl=64 time=6.044 ms
+
+PC1> ping 192.168.1.4
+84 bytes from 192.168.1.4 icmp_seq=1 ttl=64 time=5.988 ms
+84 bytes from 192.168.1.4 icmp_seq=2 ttl=64 time=12.694 ms
+84 bytes from 192.168.1.4 icmp_seq=3 ttl=64 time=10.695 ms
+84 bytes from 192.168.1.4 icmp_seq=4 ttl=64 time=8.458 ms
+84 bytes from 192.168.1.4 icmp_seq=5 ttl=64 time=5.985 ms
+
+Вывод: корневой порт изменился с Gi0/0 на Gi0/1. Корневой мост и стоимость оптимального пути не изменились. В двух показанных проверках получено 10 ответов из 10 запросов.
